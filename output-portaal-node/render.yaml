@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: output-portaal
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_EMAIL
+        value: admin@output.nl        # ← verander naar jouw e-mail
+      - key: SESSION_SECRET
+        generateValue: true           # Render genereert automatisch een veilig secret
+    disk:
+      name: uploads
+      mountPath: /opt/render/project/src/uploads
+      sizeGB: 1
